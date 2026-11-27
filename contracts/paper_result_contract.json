@@ -1,6 +1,6 @@
 {
-  "paper_title_short": "DREAM-BEV Information Fusion",
-  "paper_pdf_sha256": "c246dbde9b809f099ab258246ded9b130f6bd06f75e86d39a6fdf50c98ba39f2",
+  "paper_title_short": "DREAM-BEV IEEE TCSVT",
+  "paper_pdf_sha256": "e3261c368b10508703bd98a06f6188f300923befce53b3a2ca9e0fdeb31a638a",
   "coordinate_contract": "preserve Radar-H forward coordinate; permit bounded lateral RGB evidence",
   "sequence_contract": {
     "train_sequences": 87,

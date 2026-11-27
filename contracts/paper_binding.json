@@ -1,9 +1,9 @@
 {
-  "paper_title": "DREAM-BEV: Condition-routed radar-vision fusion for human localization",
-  "main_pdf_sha256": "c246dbde9b809f099ab258246ded9b130f6bd06f75e86d39a6fdf50c98ba39f2",
-  "supplement_pdf_sha256": "6350d13c071329d084940936fc5db4e73d70f238717bcfa11f9a3adb7b3cb022",
-  "main_pages": 16,
-  "supplement_pages": 7,
+  "paper_title": "DREAM-BEV: Condition-Routed Radar-Vision Fusion for Human Localization",
+  "main_pdf_sha256": "e3261c368b10508703bd98a06f6188f300923befce53b3a2ca9e0fdeb31a638a",
+  "supplement_pdf_sha256": "79c96908943bd10dd1e2c1f852058ff13bd38616129c54230385e830bea2ec35",
+  "main_pages": 14,
+  "supplement_pages": 11,
   "paper_pdfs_in_repository": false,
   "readme_scope": "Source, protocols, selected numerical evidence, and table exports. Private data and model binaries are external prerequisites.",
   "implementation_bindings": [
@@ -56,9 +56,15 @@
     "Added explicit portable person-encoder training and teacher-cache entry points; restored the original split-aware loader.",
     "Restored ERODNetCoreBEV, TRODNetCoreBEV and MetaFormer block from the original training source; class bodies match by AST excluding docstrings.",
     "Added public-dataset source closure and CLI launcher without changing model execution.",
-    "Updated manuscript identity and full perturbation-curve data; no training or Locked Test inference was run."
+    "Updated manuscript identity and full perturbation-curve data; no training or Locked Test inference was run.",
+    "Updated manuscript/supplement bindings to the 14-page IEEE TCSVT submission (pure CNN selector, bearing-aligned patience-5 public fusion baselines, RV-BearingNet T_V={1,2,4,8,16} causal-window ablation, and real sequence-level condition/occlusion tables)."
   ],
   "compact_core_source_sha256": "9608baf80e7467b282e9bf91afcd8d923c72062577020e481718649125372bca",
   "dream_expansion": "Deep Radar Experts for Adaptive Multimodal BEV Localization",
-  "bev_expansion": "bird's-eye view"
+  "bev_expansion": "bird's-eye view",
+  "target_venue": "IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)",
+  "previous_main_pdf_sha256": "c246dbde9b809f099ab258246ded9b130f6bd06f75e86d39a6fdf50c98ba39f2",
+  "previous_supplement_pdf_sha256": "6350d13c071329d084940936fc5db4e73d70f238717bcfa11f9a3adb7b3cb022",
+  "active_selector_mode": "CNN-only (MobileNetV3-Small)",
+  "submission_release_tag": "v2.5-tcsvt-20261126"
 }
