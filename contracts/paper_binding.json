@@ -1,11 +1,12 @@
 {
   "paper_title": "DREAM-BEV: Condition-Routed Radar-Vision Fusion for Human Localization",
-  "main_pdf_sha256": "e3261c368b10508703bd98a06f6188f300923befce53b3a2ca9e0fdeb31a638a",
-  "supplement_pdf_sha256": "79c96908943bd10dd1e2c1f852058ff13bd38616129c54230385e830bea2ec35",
+  "main_pdf_sha256": "6b90bf2dac07a95c00eaec17cf99093f6c41e488034f8eec77173db7b72e3df2",
+  "supplement_pdf_sha256": "3005566ee1c9e6ce5440371072de4fba16ebe1ceb04cd771f9209cc57421a628",
   "main_pages": 14,
-  "supplement_pages": 11,
+  "supplement_pages": 9,
   "paper_pdfs_in_repository": false,
-  "readme_scope": "Source, protocols, selected numerical evidence, and table exports. Private data and model binaries are external prerequisites.",
+  "manuscript_sources_in_repository": false,
+  "readme_scope": "Source, protocols, numerical evidence, and reproduction documentation. Manuscript files, supplementary files, figures, and typeset tables are excluded. Private data and model binaries are external prerequisites.",
   "implementation_bindings": [
     {
       "path": "src/rvfusion/lattice_fusion.py",
@@ -63,8 +64,8 @@
   "dream_expansion": "Deep Radar Experts for Adaptive Multimodal BEV Localization",
   "bev_expansion": "bird's-eye view",
   "target_venue": "IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)",
-  "previous_main_pdf_sha256": "c246dbde9b809f099ab258246ded9b130f6bd06f75e86d39a6fdf50c98ba39f2",
-  "previous_supplement_pdf_sha256": "6350d13c071329d084940936fc5db4e73d70f238717bcfa11f9a3adb7b3cb022",
+  "previous_main_pdf_sha256": "e3261c368b10508703bd98a06f6188f300923befce53b3a2ca9e0fdeb31a638a",
+  "previous_supplement_pdf_sha256": "79c96908943bd10dd1e2c1f852058ff13bd38616129c54230385e830bea2ec35",
   "active_selector_mode": "CNN-only (MobileNetV3-Small)",
-  "submission_release_tag": "v2.5-tcsvt-20261126"
+  "submission_release_tag": "v2.6-tcsvt-20261130"
 }

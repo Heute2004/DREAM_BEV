@@ -1,6 +1,6 @@
 {
   "paper_title_short": "DREAM-BEV IEEE TCSVT",
-  "paper_pdf_sha256": "e3261c368b10508703bd98a06f6188f300923befce53b3a2ca9e0fdeb31a638a",
+  "paper_pdf_sha256": "6b90bf2dac07a95c00eaec17cf99093f6c41e488034f8eec77173db7b72e3df2",
   "coordinate_contract": "preserve Radar-H forward coordinate; permit bounded lateral RGB evidence",
   "sequence_contract": {
     "train_sequences": 87,
@@ -27,6 +27,70 @@
     "route_macro_gain_ci95_percentage_points": [
       0.58,
       2.92
+    ]
+  },
+  "cruw_bearing_aligned": {
+    "run_set": "2026-11-24 bearing-aligned heads, clip-consistent augmentation",
+    "split": "CRUW pedestrian adaptation Development",
+    "fit_sequences": 12,
+    "development_sequences": 4,
+    "development_frames": 1074,
+    "official_test_read": false,
+    "runs": [
+      {
+        "anchor": "pbmhbr",
+        "method": "rcrosnet",
+        "best_epoch": 1,
+        "stopped_epoch": 6,
+        "dev_ap_0p30": 0.7167387572272279,
+        "checkpoint_sha256": "05433da828574bea234da8d46d249efb61772ed7c1964fd3e87ed48f8309e53f",
+        "source_report_sha256": "8bc319637132541a3313be339f3ee6d9d29040bbb03d86743eed7e74f7ffdd3d"
+      },
+      {
+        "anchor": "pbmhbr",
+        "method": "crn",
+        "best_epoch": 3,
+        "stopped_epoch": 8,
+        "dev_ap_0p30": 0.7186035664858681,
+        "checkpoint_sha256": "3daec1b14599201125a9e4e194dcb5ee7c2189cdf4f0ef4876d42fe9d1e078eb",
+        "source_report_sha256": "4705bd739c423b3a672c4537b66dfaa53cd57e9a389433b7324d347d6833a22a"
+      },
+      {
+        "anchor": "pbmhbr",
+        "method": "rcbevdet",
+        "best_epoch": 3,
+        "stopped_epoch": 8,
+        "dev_ap_0p30": 0.7298176399687906,
+        "checkpoint_sha256": "cb2a9b176602b44efaf75e02de4abb69bfe18617da6bac3d8c7e35323d0fce82",
+        "source_report_sha256": "5b614f61d98d4397f960f018e105e399625a242e929e0c1955075e313b8a2422"
+      },
+      {
+        "anchor": "gg_srre",
+        "method": "rcrosnet",
+        "best_epoch": 1,
+        "stopped_epoch": 6,
+        "dev_ap_0p30": 0.7201242128771457,
+        "checkpoint_sha256": "dbbfd31be187bfdfd3f8d29495cac39a43fc1a6e86e6aa6cad02aaecde0475ba",
+        "source_report_sha256": "7b81b8eeae35a3692ea481d381a93a6abcf96a79cac5f8b1535fdb18407fa854"
+      },
+      {
+        "anchor": "gg_srre",
+        "method": "crn",
+        "best_epoch": 2,
+        "stopped_epoch": 7,
+        "dev_ap_0p30": 0.717319676271791,
+        "checkpoint_sha256": "3ef6e669e0e015e2575a7bf8b7e6dab40f98f47c6a1df48804b4c277d774cbd6",
+        "source_report_sha256": "1559e58126620c98b39a560ed98a66df4cc3fd7de5a976ab95c0c0c09248409d"
+      },
+      {
+        "anchor": "gg_srre",
+        "method": "rcbevdet",
+        "best_epoch": 2,
+        "stopped_epoch": 7,
+        "dev_ap_0p30": 0.7132810200419983,
+        "checkpoint_sha256": "4094dc10e599f17a4d99a85671058b696aef388faf7e7080fa9b3c3c4c70c349",
+        "source_report_sha256": "ee695517cd419c3d1fa707728cb5fe9ec63c5b8c1b1aea01a5c3a1c656c74b4a"
+      }
     ]
   },
   "sources": [

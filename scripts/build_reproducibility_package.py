@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterable
 import hashlib
 import json
 import shutil
@@ -32,7 +33,6 @@ TOP_LEVEL_DIRECTORIES = (
     "tests",
     "third_party",
     "external",
-    "paper",
 )
 
 EXCLUDED_NAMES = {
@@ -45,6 +45,20 @@ EXCLUDED_SUFFIXES = {
     ".pyc",
     ".pyo",
 }
+
+
+def validate_public_paths(names: Iterable[str]) -> None:
+    """Reject publication assets even if someone adds them to the release manifest."""
+    private_dirs = {"paper", "manuscript", "supplement", "supplementary", "figures"}
+    excluded_suffixes = {
+        ".pdf", ".tex", ".bib", ".bbl", ".doc", ".docx", ".docm", ".odt", ".ppt", ".pptx",
+        ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".eps", ".tif", ".tiff",
+        ".zip", ".gz", ".tgz", ".tar", ".7z", ".rar", ".xz", ".bz2",
+    }
+    for name in names:
+        path = Path(name.replace("\\", "/"))
+        if path.suffix.lower() in excluded_suffixes or any(part.lower() in private_dirs for part in path.parts):
+            raise ValueError(f"publication asset or archive excluded from public release: {name}")
 
 
 def sha256(path: Path) -> str:
@@ -98,6 +112,7 @@ def build(project: Path, output: Path, archive: Path) -> None:
     paper_contract = validate_paper_result_contract(project)
 
     release = json.loads((project / "RELEASE_MANIFEST.json").read_text(encoding="utf-8"))
+    validate_public_paths(release["files"])
     output.mkdir(parents=True)
     # Copy the sealed public allowlist, not ignored local data beside the code.
     for name in [*release["files"], "RELEASE_MANIFEST.json"]:
@@ -130,8 +145,8 @@ def build(project: Path, output: Path, archive: Path) -> None:
         path.relative_to(output).as_posix(): sha256(path) for path in payload_files
     }
     manifest = {
-        "project": "DREAM-BEV Information Fusion",
-        "scope": "current paper mainline only",
+        "project": "DREAM-BEV IEEE TCSVT reproducibility release",
+        "scope": "code, numerical evidence, and reproduction documentation",
         "runtime_inputs": ["RA", "RA-MTI", "RGB"],
         "sequence_contract": {"train": 87, "development": 34, "locked_test": 8},
         "paper_pdf_sha256": paper_contract["paper_pdf_sha256"],
@@ -145,7 +160,7 @@ def build(project: Path, output: Path, archive: Path) -> None:
             "candidate-local Radar-H-forward-coordinate-preserving RVFusion",
             "Train-calibrated causal consistency guard",
         ],
-        "scope_statement": "Only the current manuscript mainline is packaged.",
+        "scope_statement": "Manuscript and supplementary files, figures, and typeset tables are excluded.",
         "files": payload_hashes,
     }
     (output / "MANIFEST.json").write_text(

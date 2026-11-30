@@ -1,6 +1,6 @@
 # Project Layout
 
-This directory packages the local source of the DREAM-BEV Information Fusion
+This directory packages the public source of the DREAM-BEV radar-video localization
 system. Private data, frozen weights and some upstream dependencies remain
 external prerequisites; see `DATA_AND_WEIGHTS.md` and `THIRD_PARTY.md`.
 
@@ -17,7 +17,7 @@ external prerequisites; see `DATA_AND_WEIGHTS.md` and `THIRD_PARTY.md`.
 | `tests/` | Contract and regression tests required before an experiment is accepted. |
 | `third_party/` | Pinned public source trees used by the reported radar and policy adaptations. |
 | `external/` | CRUW and CARRADA training/evaluation adapters and their separate protocols. |
-| `paper/tables/` | Unmodified numerical tables from the bound manuscript. |
+| `evidence/` | Aggregate numerical records. The public result exporter produces CSV and JSON; no typeset tables are distributed. |
 | `artifacts/` | Empty-by-default destination for validated regenerated artifacts only. |
 
 The `radar_bev` and `rvfusion` packages contain source validation and checkpoint-loading helpers

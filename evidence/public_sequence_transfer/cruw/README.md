@@ -11,10 +11,12 @@ The current protected results are:
 | PB-MHBR | 0.7168 | 0.7319 | +1.51 pp |
 | GG-SRRE | 0.7172 | 0.7316 | +1.43 pp |
 
-`protected/` contains the current causal-guard replays. `public_baselines/` contains
-the independently reloaded RC-ROSNet, CRN, and RCBEVDet task adaptations used in the
-paired tables. All rows share the same public-sequence split, radar anchor, expert,
-RGB evidence, metric decoder, and evaluator within each expert-specific comparison.
+`protected/` contains the protected causal-guard replays. For the bearing-aligned
+RC-ROSNet, CRN, and RCBEVDet comparisons, use `cruw_bearing_aligned.runs` in
+the [result contract](../../../contracts/paper_result_contract.json). It identifies
+all six independently reloaded checkpoints on the shared Development split.
+`public_baselines/` preserves the earlier adaptations for provenance. Those JSON
+files are not the bearing-aligned comparator runs used in this release.
 
 The coordinate field called `y` in the implementation is the Radar-H forward
 coordinate. The public evidence supports transfer under this contract; it is not an

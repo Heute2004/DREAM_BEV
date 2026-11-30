@@ -76,6 +76,13 @@ across all nine runs:
 | **CRUW GG-SRRE** — CRN adapted | Decoded AP@0.30, maximize | 5 | 2 / 7 | 0.7173 |
 | **CRUW GG-SRRE** — RCBEVDet adapted | Decoded AP@0.30, maximize | 5 | 2 / 7 | 0.7133 |
 
+The [result contract](../contracts/paper_result_contract.json) records each CRUW
+head's full-precision AP@0.30 on independent reload, best and final epochs, and
+the SHA-256 of its checkpoint and training report. For GG-SRRE / RC-ROSNet,
+the bearing-aligned run selected epoch 1 (AP@0.30 = 0.7201242128771457).
+The epoch-5 record in `evidence/public_sequence_transfer/cruw/public_baselines/`
+comes from the earlier adaptation; it is not the run reported here.
+
 The three Private CNN best checkpoints (`ep1`, `ep4`, `ep9`) are evaluated once
 in read-only forward mode on the 2,400 unseen Locked Test frames reported in
 Main Table III. Frozen protected RVFusion is reported as the fixed reference

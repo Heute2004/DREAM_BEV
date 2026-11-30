@@ -1,8 +1,9 @@
 # Paper alignment (IEEE TCSVT submission)
 
-The source release is bound to the 14-page IEEE TCSVT manuscript and 11-page
+The source release is bound to the 14-page IEEE TCSVT manuscript and 9-page
 supplementary material identified in `contracts/paper_binding.json`. Packaging
 does not select a different checkpoint or change locked predictions.
+The SHA-256 values identify private documents; no manuscript files are distributed.
 
 ## Module-to-code mapping
 
@@ -35,7 +36,7 @@ does not select a different checkpoint or change locked predictions.
 | Table I | Five specialized radar recovery operators across propagation regimes |
 | Table II | Private 38,700-frame corpus (129 300-frame sequences) and split protocol |
 | Table III | Locked 2,400-frame Test localization (Panel A overall; Panel B stratified by real sequence-level low-light, rain, partial occlusion, and clear tags) |
-| Table IV | Supervised bearing-aligned fusion adaptation on CRUW (12 fitting, four development sequences; PB-MHBR and GG-SRRE anchors) |
+| Table IV | CRUW bearing-aligned adaptation (12 fitting and four development sequences; PB-MHBR and GG-SRRE). The six public-head results and checkpoint hashes are under `cruw_bearing_aligned.runs` in the [result contract](../contracts/paper_result_contract.json). |
 | Table V | Per-regime expert radar recovery gains on Development |
 | Table VI | Cross-route counterfactual expert ablation |
 | Table VII | Conditioned allocation vs. fixed/random/uniform routing and universal capacity controls |

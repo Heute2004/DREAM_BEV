@@ -30,6 +30,27 @@ third_party/official_fusion/
 figures/
 review/
 reports/local/
+# Publication files are not part of the public reproducibility release.
+/paper/
+/manuscript/
+/supplement/
+/supplementary/
+*.pdf
+*.tex
+*.bib
+*.bbl
+*.doc
+*.docx
+*.docm
+*.pptx
+*.odt
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.eps
+*.tif
+*.tiff
 # Private frame-level annotations and replays are distributed on request.
 /contracts/frame_manifest.csv
 /evidence/causal_consistency_protection/final_tau05/locked_causal_guard_replay.csv

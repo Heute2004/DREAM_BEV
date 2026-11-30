@@ -35,8 +35,8 @@ No new experimental network is introduced.
 The CARRADA E-RODNet-core result is available locally only as a four-decimal
 audit transcription. `current_paper_rows.json` labels this precision explicitly;
 it does not fabricate full-precision predictions. The older broad comparison
-record remains an immutable numerical source, while current table inclusion
-comes from `paper/tables/table_14_carrada_external_transfer.tex`.
+record remains an immutable numerical source. The public exporter selects its
+rows from [the curated CARRADA numeric record](../evidence/public_sequence_transfer/carrada/current_paper_rows.json).
 
 ## Public-data boundary
 

@@ -15,7 +15,7 @@ def digest(path: Path) -> str:
 
 
 def verify(root: Path = ROOT) -> dict:
-    from build_reproducibility_package import validate_paper_result_contract
+    from build_reproducibility_package import validate_paper_result_contract, validate_public_paths
 
     contract = validate_paper_result_contract(root)
     unavailable = [item["path"] for item in contract["sources"]
@@ -35,7 +35,11 @@ def verify(root: Path = ROOT) -> dict:
             checks += 1
     manifest = root / "RELEASE_MANIFEST.json"
     if manifest.exists():
-        records = json.loads(manifest.read_text(encoding="utf-8"))["files"]
+        release = json.loads(manifest.read_text(encoding="utf-8"))
+        if release["supplement_pdf_sha256"] != binding["supplement_pdf_sha256"]:
+            raise ValueError("supplement identity differs between release and binding")
+        records = release["files"]
+        validate_public_paths(records)
         for relative, expected in records.items():
             if digest(root / relative) != expected:
                 raise ValueError(f"release checksum mismatch: {relative}")

@@ -49,6 +49,9 @@ def export(output: Path) -> dict:
         for key in ("expert_radar", "rvfusion_unguarded", "rvfusion_guarded"):
             cruw.append({"expert": expert, "method": key, **record[key]})
     write_csv(output / "cruw_fusion.csv", cruw)
+    contract = "contracts/paper_result_contract.json"
+    write_csv(output / "cruw_baseline_selection.csv", read_json(contract)["cruw_bearing_aligned"]["runs"])
+    used.append(contract)
     sweep = "evidence/active_development_contract/stress_curves/visual_conflict_sweep.csv"
     shutil.copy2(ROOT / sweep, output / "visual_conflict_sweep.csv")
     used.append(sweep)
@@ -58,8 +61,6 @@ def export(output: Path) -> dict:
     record = read_json(carrada)
     write_csv(output / "carrada.csv", record["rows"])
     used.append(carrada)
-    shutil.copytree(ROOT / "paper/tables", output / "paper_tables")
-    used.extend(p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "paper/tables").glob("*.tex")))
     receipt = {
         "mode": "frozen-record export; no inference, model selection, or test-data reading",
         "paper_pdf_sha256": read_json("contracts/paper_binding.json")["main_pdf_sha256"],

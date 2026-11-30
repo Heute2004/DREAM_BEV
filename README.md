@@ -1,6 +1,6 @@
 # DREAM-BEV
 
-Code for **DREAM-BEV: Condition-Routed Radar--Vision Fusion for Human Localization** (IEEE TCSVT submission, release tag `v2.5-tcsvt-20261126`).
+Code for **DREAM-BEV: Condition-Routed Radar--Vision Fusion for Human Localization** (IEEE TCSVT submission, release tag `v2.6-tcsvt-20261130`).
 
 DREAM expands to **Deep Radar Experts for Adaptive Multimodal BEV Localization**;
 BEV denotes bird's-eye view.
@@ -20,6 +20,11 @@ points. Raw participant data, checkpoints, cached tensors, and development-searc
 launchers are excluded. Private frame-level annotations and prediction traces
 are supplied on request; their hashes remain in the contracts, and the public
 repository does not publish full human-position labels.
+
+This version distributes code, numerical records, and reproduction instructions.
+It does not contain the manuscript or supplement, their LaTeX sources, tables,
+or rendered figures. The two private PDFs are identified only by page count
+and SHA-256 in [the version record](contracts/paper_binding.json).
 
 ## Quick start
 
@@ -46,7 +51,7 @@ Use Linux/CUDA with the `mamba` extra for the archived Mamba-based radar
 backbone training configuration. The CPU test suite checks contracts and
 components, not published GPU speed. Public-model dependencies are in the
 `public` extra. (The active IEEE TCSVT manuscript uses the standalone CNN
-selector; legacy archived third-party notes remain under `third_party/` only
+selector; earlier third-party notes remain under `third_party/` only
 for provenance.)
 
 ## Reproduction paths

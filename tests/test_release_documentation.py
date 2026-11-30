@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -11,18 +13,53 @@ def read(relative):
     return json.loads((ROOT / relative).read_text(encoding='utf-8'))
 
 
-def test_current_paper_bindings_and_table_exports():
+def test_current_paper_bindings_and_public_contents():
     binding = read('contracts/paper_binding.json')
-    tables = read('paper/table_manifest.json')
-    assert binding['supplement_pages'] == 7
-    assert binding['main_pages'] == 16
-    assert binding['main_pdf_sha256'] == tables['main_pdf_sha256']
-    assert binding['supplement_pdf_sha256'] == tables['supplement_pdf_sha256']
+    release = read('RELEASE_MANIFEST.json')
+    results = read('contracts/paper_result_contract.json')
+    assert (binding['main_pages'], binding['supplement_pages']) == (14, 9)
+    assert binding['main_pdf_sha256'] == release['main_pdf_sha256'] == results['paper_pdf_sha256']
+    assert binding['supplement_pdf_sha256'] == release['supplement_pdf_sha256']
+    assert len(bytes.fromhex(binding['supplement_pdf_sha256'])) == 32
+    assert binding['paper_pdfs_in_repository'] is False
+    assert binding['manuscript_sources_in_repository'] is False
     assert binding['dream_expansion'] == 'Deep Radar Experts for Adaptive Multimodal BEV Localization'
-    assert len(tables['tables']) == 21
-    assert {p.name for p in (ROOT / 'paper/tables').glob('*.tex')} == set(tables['tables'])
-    for name, expected in tables['tables'].items():
-        assert hashlib.sha256((ROOT / 'paper/tables' / name).read_bytes()).hexdigest() == expected
+    assert not any(name.startswith('paper/') for name in release['files'])
+
+
+@pytest.mark.parametrize('name', ['paper/tables/example.txt', 'docs/MAIN.PDF', 'evidence/supplement.TeX', 'submission.zip', 'plots/figure.png'])
+def test_reproduction_package_rejects_paper_assets(name):
+    from scripts.build_reproducibility_package import validate_public_paths
+
+    with pytest.raises(ValueError, match='excluded'):
+        validate_public_paths([name])
+
+
+def test_numerical_export_does_not_copy_manuscript_assets(tmp_path):
+    from scripts.export_paper_results import export
+
+    dest = tmp_path / 'export'
+    export(dest)
+    assert {p.name for p in dest.iterdir()} == {
+        'locked_summary.csv', 'locked_per_sequence.json', 'cruw_fusion.csv',
+        'cruw_baseline_selection.csv', 'carrada.csv', 'visual_conflict_sweep.csv', 'provenance.json',
+    }
+
+
+def test_cruw_selection_uses_bearing_aligned_reloads():
+    selection = read('contracts/paper_result_contract.json')['cruw_bearing_aligned']
+    assert selection['development_frames'] == 1074 and not selection['official_test_read']
+    runs = {(r['anchor'], r['method']): r for r in selection['runs']}
+    assert len(selection['runs']) == len(runs) == 6
+    for anchor in ('gg_srre', 'pbmhbr'):
+        for method in ('rcrosnet', 'crn', 'rcbevdet'):
+            row = runs[anchor, method]
+            legacy = read(f'evidence/public_sequence_transfer/cruw/public_baselines/{anchor}/{method}.json')
+            assert row['stopped_epoch'] - row['best_epoch'] == 5
+            assert row['checkpoint_sha256'] != legacy['checkpoint_sha256']
+            assert all(len(bytes.fromhex(row[k])) == 32 for k in ('checkpoint_sha256', 'source_report_sha256'))
+    row = runs['gg_srre', 'rcrosnet']
+    assert row['best_epoch'] == 1 and row['dev_ap_0p30'] == pytest.approx(0.7201242128771457)
 
 
 def test_training_stop_counts_from_aggregate_curves():
