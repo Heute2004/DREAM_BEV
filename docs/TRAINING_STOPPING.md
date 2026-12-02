@@ -55,7 +55,7 @@ best/stop `7/11`) identically:
 | $T_{\mathrm{V}}=8$ (ours) | 5,234 | 1.507° | **3.212°** | 0.209 | 0.452 | **3.475°** | 7 / 11 |
 | $T_{\mathrm{V}}=16$ | 5,234 | 1.511° | 3.236° | 0.210 | **0.441** | 3.502° | 7 / 11 |
 
-## C. Bearing-aligned public fusion adaptations (Main Tables III & IV; Supplement Fig. S5)
+## C. Bearing-aligned public fusion adaptations (main Tables II and III; supplementary Table S6 and Fig. S6)
 
 All three adapted public fusion cores (`RC-ROSNet`, `CRN`, `RCBEVDet`) consume
 identical bearing-aligned `RV-BearingNet` inputs in metric BEV coordinates and
@@ -85,5 +85,5 @@ comes from the earlier adaptation; it is not the run reported here.
 
 The three Private CNN best checkpoints (`ep1`, `ep4`, `ep9`) are evaluated once
 in read-only forward mode on the 2,400 unseen Locked Test frames reported in
-Main Table III. Frozen protected RVFusion is reported as the fixed reference
+main Table II. Frozen protected RVFusion is reported as the fixed reference
 without claiming identical historical optimization schedules.

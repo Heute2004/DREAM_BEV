@@ -1,9 +1,8 @@
 # Paper alignment (IEEE TCSVT submission)
 
-The source release is bound to the 14-page IEEE TCSVT manuscript and 9-page
-supplementary material identified in `contracts/paper_binding.json`. Packaging
-does not select a different checkpoint or change locked predictions.
-The SHA-256 values identify private documents; no manuscript files are distributed.
+The [submission binding](../contracts/paper_binding.json) gives the SHA-256 digests
+of the 14-page manuscript and 10-page supplement uploaded to IEEE TCSVT.
+The PDFs are private. This metadata update does not change code, checkpoints or results.
 
 ## Module-to-code mapping
 
@@ -14,35 +13,63 @@ The SHA-256 values identify private documents; no manuscript files are distribut
 | Frozen person proposal encoder | `src/rv_evidence_net/`, `scripts/train_person_encoder.py` |
 | Monotonic residual bearing (RV-BearingNet) | `src/rv_bearing_net/monotonic_residual.py`, `scripts/train_bearing.py` |
 | Bearing supervision cache | `scripts/build_training_teacher_cache.py` |
-| CNN condition selector (MobileNetV3-Small) | `src/condition_policy/`, `train_rgb_control.py`, `train_condition_policy.sh` |
+| CNN condition selector (MobileNetV3-Small) | `src/condition_policy/`, `scripts/train_rgb_control.py`, `scripts/train_condition_policy.sh` |
 | Candidate-local fusion & losses (RVFusion) | `src/rvfusion/lattice_fusion.py`, `src/rvfusion/lattice_losses.py` |
-| Delayed segment admission | `policy_contract.py`, `causal_guard_replay.py` |
+| Delayed segment admission | `src/rvfusion/policy_contract.py`, `src/rvfusion/causal_guard_replay.py` |
 | Causal consistency retraction | `src/rvfusion/cross_modal_consistency.py` |
 | Locked test evidence | `evidence/causal_consistency_protection/final_tau05/` |
 | Operator, routing & occlusion studies | `evidence/active_development_contract/`, `evidence/route_closure_20260819/canonical/` |
 | Public dataset transfer | `external/CRUW_PedestrianFusion/`, `external/CARRADA_DREAM_BEV/` |
 
-## Main manuscript figure and table map (14 pages)
+## Main manuscript (14 pages)
 
-| Manuscript Item | Description / Scope |
-| --- | --- |
-| Fig. 1 | Overview comparing adapted joint feature-level 2D fusion (schematic) vs. DREAM-BEV two-rate retractable pipeline on real indoor-clutter frames |
-| Fig. 2 | Condition-routed five-expert radar recovery architecture (MoE-RN) |
-| Fig. 3 | Bearing-oriented visual module architecture (RV-BearingNet) |
-| Fig. 4 | Candidate-local lateral fusion architecture (RVFusion) |
-| Fig. 5 | Visual-conflict sweeps (bearing bias, lag, dropout) via `scripts/plot_visual_conflict_curves.py` |
-| Fig. 6 | Qualitative recovery and refinement across all five propagation regimes |
-| Fig. 7 | Qualitative withheld updates and operational boundaries |
-| Table I | Five specialized radar recovery operators across propagation regimes |
-| Table II | Private 38,700-frame corpus (129 300-frame sequences) and split protocol |
-| Table III | Locked 2,400-frame Test localization (Panel A overall; Panel B stratified by real sequence-level low-light, rain, partial occlusion, and clear tags) |
-| Table IV | CRUW bearing-aligned adaptation (12 fitting and four development sequences; PB-MHBR and GG-SRRE). The six public-head results and checkpoint hashes are under `cruw_bearing_aligned.runs` in the [result contract](../contracts/paper_result_contract.json). |
-| Table V | Per-regime expert radar recovery gains on Development |
-| Table VI | Cross-route counterfactual expert ablation |
-| Table VII | Conditioned allocation vs. fixed/random/uniform routing and universal capacity controls |
-| Table VIII | Fusion operator and gating-role ablation (posterior vs. compact residual head under identical anchors and guard) |
-| Table IX | Multi-metric fusion comparison across sequences containing partial occlusion on Test (5 seqs, 1,500 frames) and Development (12 seqs, 3,600 frames) |
-| Table X | Sensitivity comparison of signed EMA guard vs. instantaneous gating rules |
+Pages below are numbered within the author-supplied PDFs, not the portal preview.
+This index identifies the experiments; it does not redistribute the figures or tables.
+
+| Item | Page | Subject |
+| --- | ---: | --- |
+| Fig. 1 | 2 | Two-rate localization and a comparison with joint feature fusion on an indoor example. |
+| Fig. 2 | 4 | MoE-RN: shared causal radar backbone and five routed recovery experts. |
+| Fig. 3 | 5 | RV-BearingNet: monocular bearing and its estimated spread. |
+| Fig. 4 | 7 | RVFusion: 41 lateral candidates at fixed forward coordinate, followed by a causal check. |
+| Fig. 5 | 10 | Private Development AP@0.30 changes relative to expert radar, by condition and radial range. |
+| Fig. 6 | 10 | Development bearing-bias, lag and dropout sweeps; see the [sweep script](../scripts/plot_visual_conflict_curves.py). |
+| Fig. 7 | 11 | Private Development examples of radar recovery and accepted lateral updates across five regimes. |
+| Fig. 8 | 12 | CRUW Development examples with the PB-MHBR and GG-SRRE radar anchors. |
+| Fig. 9 | 12 | Private Development examples of withheld or retracted visual updates and radar fallback. |
+| Table I | 4 | Radar recovery operators for the five propagation regimes. |
+| Table II | 7 | Overall and condition-specific localization on eight held-out sequences (2,400 frames) with a shared radar anchor. |
+| Table III | 8 | CRUW adaptation: 12 fitting sequences, four Development sequences and 1,074 scored frames. The six public-core runs are under `cruw_bearing_aligned.runs` in the [result contract](../contracts/paper_result_contract.json). |
+| Table IV | 9 | Route-specific radar recovery on Development. |
+| Table V | 9 | Development fusion-operator comparison, including posterior vs. residual under the same anchor and guard. |
+| Table VI | 10 | Sequences tagged for partial occlusion: 1,500 Test and 3,600 Development frames. |
+
+## Supplement (10 pages)
+
+| Item | Page | Subject |
+| --- | ---: | --- |
+| Fig. S1 | 3 | Sensor observations and reviewed tracks for five private Development regimes. |
+| Fig. S2 | 5 | Development AP@0.30 across radial ranges and conditions; curves and cell-level comparisons. |
+| Fig. S3 | 7 | Test localization-error CDFs, per-sequence update and radar-identity fractions, and paired AP@0.30 changes. |
+| Fig. S4 | 8 | Six-frame Development trace showing visual updates and fallback to radar. |
+| Fig. S5 | 10 | Private-component training histories and Development checkpoint selection. |
+| Fig. S6 | 10 | Adaptation histories of public fusion cores on the private CNN pipeline and two CRUW radar anchors. |
+| Table S1 | 2 | Private corpus splits, counted by sequences and frames. |
+| Table S2 | 2 | Two-layer localization reference: provenance and coverage. |
+| Table S3 | 3 | Development screening of causal radar backbones. |
+| Table S4 | 4 | Counterfactual radar expert assignments across routes. |
+| Table S5 | 4 | Routing, expert capacity and constructed transitions without a state reset. |
+| Table S6 | 5 | Bearing-aligned public fusion cores on the private CNN Development pipeline. |
+| Table S7 | 6 | CARRADA single-pedestrian radar-only transfer; not a multimodal fusion test. |
+| Table S8 | 6 | Monocular metric-depth coordinate control on private Test sequences. |
+| Table S9 | 7 | Test localization by propagation regime. |
+| Table S10 | 7 | Test routing, rejections, accepted visual updates and radar fallback. |
+| Table S11 | 7 | Frozen CNN pipeline with posterior-mean decoding on Development and Test. |
+| Table S12 | 8 | Convolutional condition selectors compared with downstream components fixed. |
+| Table S13 | 8 | RV-BearingNet causal input-window comparison on Development. |
+| Table S14 | 8 | Selected operating points from Development visual-conflict replay. |
+| Table S15 | 9 | Development acceptance rules: instantaneous vs. signed moving-average checks. |
+| Table S16 | 9 | Development checkpoint selection and training stopping epochs. |
 
 ## Key frozen contract numbers
 

@@ -1,10 +1,10 @@
 {
   "scope": "IEEE TCSVT reproducibility release: code, numeric evidence, and documentation; excludes manuscript and supplement assets and private raw data",
-  "main_pdf_sha256": "6b90bf2dac07a95c00eaec17cf99093f6c41e488034f8eec77173db7b72e3df2",
+  "main_pdf_sha256": "d897e4814b6971d9d130da5080308fd11fa0f3c8a555bfde444144f3ea84a24d",
   "files": {
     ".gitattributes": "e1ef1a7dff1405addd968b33c533160f588a48900e66189ef7c3299e2f078a6f",
     ".gitignore": "3ef03c697b2cf1e2c6f83c0dc4a2b45b959150017d478b68251faff735ccacc8",
-    "README.md": "de5d39a260a24e47dec66e0aaf78febbbc83527ac0cc662ea94f92341e091805",
+    "README.md": "8dc665b8520f6342e8fe5d4e1c4803a0276d8821b266ccde8e3ea7a1bd6b762e",
     "RIGHTS.md": "662c8ed66d5b88ef5fa6d393b885f91c03352b6ffa1706ad6f642061d938a5aa",
     "THIRD_PARTY.md": "8f4db5f3464a0b064a5110cd920de9ff1ab8e32d1cbf07a88f49c8cec7807592",
     "artifacts/README.md": "421a04d12c1df77c151d1e60eaf6fe9a8f91fb7bfa9b3a013156adaab723f7c3",
@@ -13,8 +13,8 @@
     "configs/experiment.yaml": "fc321fa1d59f6ecdcee6fc85147582970ae40b1b237846c8b27cc63c7b1306c2",
     "contracts/final_evaluation_release.example.json": "7a7e098e1ade0fa0c05307d894df90767eb1e6d05539f8a770182958c022e574",
     "contracts/on_request_assets.json": "17098662718d8711c8e3a460a337cd403fd6237a2e06f4da60f90b452e79ae18",
-    "contracts/paper_binding.json": "a895714fd2e258fc2b61d3f797d1b30af7e4b27a64f49a95dc6604719cd1dabb",
-    "contracts/paper_result_contract.json": "23d72e5cb250f394434d17062d489218f6af1f6347224be1993b2d90ff2b34e8",
+    "contracts/paper_binding.json": "30ae29eb229eeebb3c06d4d5ba09dd3dc5a2f5b98bfe8ab3c197992e28f16f63",
+    "contracts/paper_result_contract.json": "8d408287bc2cc403d19a344760e83593f4bd89487bb5fff7cf430f468a415d02",
     "contracts/policy_schedule.json": "0bb1219666e74eb47272bf189270bf2cc99552828aaedfb0a71899ca3f8538bf",
     "contracts/protocol.json": "821df35821fd0f7b6b94b27bc80826f274a4f6020dd2d6063aa1249cc497b636",
     "contracts/routing_manifest.jsonl": "9a2d59a478db11148ac156404d80a4bf280b92ab190b603c2accf9a1f841c035",
@@ -23,10 +23,10 @@
     "docs/DATA_AND_WEIGHTS.md": "d391c97947854c9b28ce29f6ffa1d0860d83f10eb05226df4504c058d450fc64",
     "docs/DEVELOPMENT_REPLAYS.md": "e2f53dc7520b802aa6de13f49e9b730d01ebf329d18da5b777e45a328731ac84",
     "docs/EVIDENCE_INDEX.md": "15fe4033d5749dfd4e86a08689e433887df75304d474d1d0db727322c5dc6ba6",
-    "docs/PAPER_ALIGNMENT.md": "32594eeafd0102cd9a3b7d22c01a3a7136aec1c8e7ade31d27d6b23d9a5522fb",
+    "docs/PAPER_ALIGNMENT.md": "452fbd6c140551468375c04fc78e52726033607c7d7f0056b37d181fbada46e8",
     "docs/PROJECT_LAYOUT.md": "a7bdcbb27a805d32dc229afcdffad2b5dfbbb18d7e73ab7b5634916c02b402da",
     "docs/REPRODUCIBILITY.md": "fed38c052320f87b6f7aa60e536883a65f9a3da2c5b3a5b5ecc0b7ab1ed31cbc",
-    "docs/TRAINING_STOPPING.md": "3306b5c538eaa62e5cbf4013f79102079eeeb87d73e84b01dc979a1120cdc61d",
+    "docs/TRAINING_STOPPING.md": "48711c6d21139dacc7f23deed3ff178da0997d1efb2ec39aacb00acc63547906",
     "docs/VERIFICATION.md": "52e815275f802e23cae57d1d00c5e23ff2471567e5db358e250af495d241a472",
     "evidence/active_development_contract/README.md": "1f0aeefca6e50c6fa33876195720878dafb3a90bc84e9fdff0f706d422e371f0",
     "evidence/active_development_contract/operator/FROZEN_INPUT_AND_RESULT_SHA256SUMS.txt": "e4a3931dba0953fe69f91170bcc2aef65b6e5f9d9aaba407b4b05c394abb84f1",
@@ -658,5 +658,5 @@
     "third_party/pytorch_fcn_original/torchfcn/trainer.py": "35748ea9b1f6cd3a3776cae65d342bef8ab6a02958ede2dba487ad2fb2b23b77",
     "third_party/pytorch_fcn_original/torchfcn/utils.py": "d16c6464c3d71362c94d5529e705260a2311bcc0dcf9307dbd5df3f02efde755"
   },
-  "supplement_pdf_sha256": "3005566ee1c9e6ce5440371072de4fba16ebe1ceb04cd771f9209cc57421a628"
+  "supplement_pdf_sha256": "b9ae560978a3edfb55ed9f302f3010d0ab94ea3e2d5a2c68cb2bd3bef88eb792"
 }

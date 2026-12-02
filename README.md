@@ -1,6 +1,6 @@
 # DREAM-BEV
 
-Code for **DREAM-BEV: Condition-Routed Radar--Vision Fusion for Human Localization** (IEEE TCSVT submission, release tag `v2.6-tcsvt-20261130`).
+Code for **DREAM-BEV: Condition-Routed Radar-Vision Fusion for Human Localization** (IEEE TCSVT submission).
 
 DREAM expands to **Deep Radar Experts for Adaptive Multimodal BEV Localization**;
 BEV denotes bird's-eye view.
@@ -23,8 +23,10 @@ repository does not publish full human-position labels.
 
 This version distributes code, numerical records, and reproduction instructions.
 It does not contain the manuscript or supplement, their LaTeX sources, tables,
-or rendered figures. The two private PDFs are identified only by page count
-and SHA-256 in [the version record](contracts/paper_binding.json).
+or rendered figures. The [submission snapshot](https://github.com/Heute2004/DREAM_BEV/tree/tcsvt-submission-20261202)
+identifies the 14-page manuscript and 10-page supplement by their SHA-256 hashes
+in [the version record](contracts/paper_binding.json). The code and numerical
+evidence are unchanged from `v2.6-tcsvt-20261130`.
 
 ## Quick start
 
@@ -40,7 +42,7 @@ does not run a model or read raw Locked Test data. These checks do not reproduce
 training from scratch. Three data-dependent tests skip when the on-request
 frame manifest is absent; verification reports that missing asset explicitly.
 
-For Main Figure 5 (visual-conflict perturbation sweeps):
+For main Fig. 6 (visual-conflict perturbation sweeps):
 
 ```bash
 python -m pip install -e '.[figures]'
